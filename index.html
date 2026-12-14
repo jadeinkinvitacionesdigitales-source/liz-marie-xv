@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add("js");</script>
+<!-- Vista previa para WhatsApp, Facebook y otras apps (van al inicio del head) -->
+<title>Liz Marie · Mis XV</title>
+<meta name="description" content="Sábado 16.01.2027 · 7:00 p. m. · Salón Camino de Cruces">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mis XV · Liz Marie">
+<meta property="og:title" content="Liz Marie · Mis XV">
+<meta property="og:description" content="Sábado 16.01.2027 · 7:00 p. m. · Salón Camino de Cruces">
+<meta property="og:url" content="https://jadeinkinvitacionesdigitales-source.github.io/liz-marie-xv/">
+<meta property="og:image" content="https://jadeinkinvitacionesdigitales-source.github.io/liz-marie-xv/img/vista-previa.jpg">
+<meta property="og:image:secure_url" content="https://jadeinkinvitacionesdigitales-source.github.io/liz-marie-xv/img/vista-previa.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mis XV de Liz Marie, tema Princesa Jazmín de Aladdin, sábado 16 de enero de 2027">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Liz Marie · Mis XV">
+<meta name="twitter:description" content="Sábado 16.01.2027 · 7:00 p. m. · Salón Camino de Cruces">
+<meta name="twitter:image" content="https://jadeinkinvitacionesdigitales-source.github.io/liz-marie-xv/img/vista-previa.jpg">
+<link rel="canonical" href="https://jadeinkinvitacionesdigitales-source.github.io/liz-marie-xv/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;600&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --celeste: #9fe3f5;
+    --turquesa: #1fb8b4;
+    --fucsia: #d62e7e;
+    --vino: #3b1450;
+    --crema: #fff7fb;
+    --dorado: #f2c879;
+    --f-script: 'Great Vibes', cursive;
+    --f-titulo: 'Cinzel', serif;
+    --f-texto: 'Montserrat', sans-serif;
+    --ancho: min(100vw, 480px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: #1d0b33; }
+  body { font-family: var(--f-texto); color: var(--crema); overflow-x: hidden; position: relative; z-index: 0; background: transparent; }
+
+  .invitacion { width: 100%; max-width: 480px; margin: 0 auto; background: transparent; }
+
+  /* Cada sección: fondo completo, con el borde superior e inferior difuminado */
+  .seccion {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 48px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(var(--ancho) * 889 / 500);
+  }
+  .seccion .fondo {
+    position: absolute;
+    inset: 0;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: center;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
+    z-index: 0;
+  }
+  .seccion .fondo.f1 { background-image: url('media/fondos/fondo-8-silueta-rosa.webp'); }
+  .seccion .fondo.f2 { background-image: url('media/fondos/fondo-6-lampara-azul.png'); }
+  .seccion .fondo.f3 { background-image: url('media/fondos/fondo-3-palacio.webp'); }
+  .seccion > *:not(.fondo) { position: relative; z-index: 1; }
+
+  .anti {
+    font-family: var(--f-titulo);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 13px;
+    color: var(--celeste);
+    text-shadow: 0 0 8px rgba(29, 11, 51, .9);
+  }
+
+  /* Foto principal: marco con borde fucsia y turquesa */
+  .marco-foto {
+    width: 84%;
+    max-width: 380px;
+    aspect-ratio: 1 / 1;
+    margin: 22px auto 18px;
+    border-radius: 16px;
+    padding: 6px;
+    background: linear-gradient(160deg, var(--celeste), var(--fucsia) 55%, var(--turquesa));
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  }
+  .marco-foto img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: 50% 18%;
+    border-radius: 11px;
+    display: block;
+    background: #2a1248;
+  }
+  .marco-foto.vacio img { display: none; }
+  .marco-foto.vacio::after {
+    content: 'Foto principal';
+    display: flex; align-items: center; justify-content: center;
+    height: 100%;
+    font-family: var(--f-titulo);
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--vino);
+    background: rgba(255, 247, 251, .85);
+    border-radius: inherit;
+    text-transform: uppercase;
+  }
+  .marco-foto.vacio { background: linear-gradient(160deg, var(--celeste), var(--fucsia) 55%, var(--turquesa)); }
+
+  .nombre {
+    font-family: var(--f-script);
+    font-weight: 400;
+    font-size: 64px;
+    line-height: 1.05;
+    color: var(--crema);
+    text-shadow: 0 0 10px rgba(29, 11, 51, .85), 0 2px 4px rgba(0, 0, 0, .4);
+  }
+  .tema {
+    font-family: var(--f-titulo);
+    font-size: 17px;
+    letter-spacing: 1px;
+    margin-top: 8px;
+    color: var(--dorado);
+    text-shadow: 0 0 8px rgba(29, 11, 51, .9);
+  }
+  .fecha-linea {
+    margin-top: 16px;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--crema);
+    text-shadow: 0 0 8px rgba(29, 11, 51, .9);
+  }
+
+  .titulo {
+    font-family: var(--f-script);
+    font-size: 46px;
+    font-weight: 400;
+    color: var(--celeste);
+    text-shadow: 0 0 10px rgba(29, 11, 51, .85);
+    margin-bottom: 6px;
+  }
+  .texto {
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 260px;
+    color: var(--crema);
+    text-shadow: 0 0 8px rgba(29, 11, 51, .95);
+  }
+  .texto + .texto { margin-top: 10px; }
+
+
+  /* Detalles en panel de vidrio para que se lean sobre el palacio */
+  .panel {
+    width: 100%;
+    max-width: 340px;
+    margin-top: 16px;
+    padding: 20px 18px;
+    border-radius: 18px;
+    background: rgba(59, 20, 80, .62);
+    border: 1px solid rgba(159, 227, 245, .5);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .3);
+    backdrop-filter: blur(3px);
+  }
+  .panel h3 {
+    font-family: var(--f-titulo);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--dorado);
+    margin-bottom: 6px;
+  }
+  .panel p { font-size: 14px; line-height: 1.6; color: var(--crema); }
+  .panel .grande { font-family: var(--f-titulo); font-size: 18px; color: var(--celeste); margin: 2px 0; }
+  .panel + .panel { margin-top: 12px; }
+  .panel .sep { height: 1px; background: rgba(159, 227, 245, .35); margin: 14px 0; }
+
+  .btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 13px 26px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-family: var(--f-titulo);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--crema);
+    background: linear-gradient(90deg, var(--turquesa), var(--fucsia));
+    box-shadow: 0 6px 18px rgba(214, 46, 126, .35);
+  }
+  .btn.secundario {
+    background: transparent;
+    border: 1px solid var(--celeste);
+    color: var(--celeste);
+    box-shadow: none;
+  }
+
+  .btn-musica {
+    position: fixed;
+    right: 14px;
+    bottom: 16px;
+    z-index: 10;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid var(--celeste);
+    background: rgba(59, 20, 80, .85);
+    color: var(--celeste);
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .4);
+  }
+  .btn-musica.sonando { border-color: var(--fucsia); color: var(--fucsia); }
+
+  /* Cuenta regresiva */
+  .cuenta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    width: 100%;
+    max-width: 270px;
+    margin-top: 16px;
+  }
+  .cuenta div {
+    padding: 10px 2px;
+    border-radius: 14px;
+    background: rgba(59, 20, 80, .72);
+    border: 1px solid var(--dorado);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .3);
+  }
+  .cuenta b {
+    display: block;
+    font-family: var(--f-titulo);
+    font-size: 24px;
+    color: var(--celeste);
+  }
+  .cuenta span {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--crema);
+  }
+
+  /* Secciones planas y fotos sueltas repartidas por la invitación */
+  .seccion.plano, .seccion.foto-sec { padding: 56px 28px; }
+  .foto-grande {
+    display: block;
+    width: 100%;
+    max-width: 330px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 22%;
+    border-radius: 10px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .35);
+    margin: 0 auto;
+  }
+  .foto-grande.vacia {
+    display: flex; align-items: center; justify-content: center;
+    background: #3b1450;
+    border: 2px solid var(--dorado);
+    color: var(--celeste); font-size: 12px; letter-spacing: 1px;
+  }
+  .foto-sec .titulo { margin-bottom: 18px; }
+
+  .seccion .fondo.f4 { background-image: url('media/fondos/fondo-7-mezquitas-noche.webp'); }
+  .seccion .fondo.f5 { background-image: url('media/fondos/fondo-9-alfombra-nubes.webp'); }
+  /* Secciones largas: la imagen cubre el alto sin deformarse */
+  .seccion.momentos-sec, .seccion.cierre-sec, .seccion.detalles { min-height: 0; }
+  .momentos-sec .fondo, .cierre-sec .fondo, .detalles .fondo { background-size: cover; }
+  .momentos-sec, .cierre-sec, .detalles { padding: 56px 28px; gap: 18px; }
+  .momentos-sec .panel, .cierre-sec .panel, .detalles .panel { margin-top: 0; }
+  .momentos-sec .foto-grande, .cierre-sec .foto-grande { margin: 0; }
+  .momentos-sec .titulo, .detalles .titulo { margin-bottom: 0; }
+  /* Formulario de confirmación (mismo estilo que el de las demás invitaciones) */
+  .rsvp .formulario { display: flex; flex-direction: column; gap: 12px; text-align: left; margin-top: 12px; }
+  .rsvp .campo { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--crema); border: 0; padding: 0; }
+  .rsvp legend { font-size: 13px; color: var(--crema); margin-bottom: 6px; }
+  .rsvp input[type=text], .rsvp select, .rsvp textarea {
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--celeste);
+    background: rgba(255, 247, 251, .95); color: var(--vino); font: inherit;
+  }
+  .rsvp .opciones { display: flex; gap: 16px; flex-wrap: wrap; }
+  .rsvp .opciones label { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+  .rsvp .error { color: #ffb3c9; font-size: 13px; min-height: 0; }
+  .rsvp .btn { align-self: center; border: 0; cursor: pointer; }
+  .rsvp .campo[hidden] { display: none; }
+
+  /* Portada a pantalla completa con la foto principal */
+  .portada-completa {
+    min-height: 100vh;
+    min-height: 100svh;
+    justify-content: flex-end;
+    padding-bottom: 72px;
+    background:
+      linear-gradient(to bottom, rgba(29, 11, 51, .55) 0%, rgba(29, 11, 51, 0) 28%, rgba(29, 11, 51, .35) 62%, rgba(29, 11, 51, .6) 88%, rgba(29, 11, 51, 0) 100%),
+      url('fotos/principal.jpg') center 18% / cover no-repeat;
+  }
+  .portada-completa .fondo, .portada-completa .marco-foto { display: none; }
+  .portada-completa .anti { margin-top: 0; position: absolute; top: 40px; left: 0; right: 0; }
+
+  /* Fondos a pantalla completa: una capa fija que cambia suavemente al pasar de sección */
+  .fondo-fijo { position: fixed; inset: 0; z-index: -1; background: #1d0b33; overflow: hidden; }
+  .fondo-fijo .capa {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center; background-repeat: no-repeat;
+    opacity: 0; transition: opacity .9s ease;
+  }
+  .fondo-fijo .capa.activa { opacity: 1; }
+  .fondo-fijo .capa[data-capa="f2"] { background-image: url('media/fondos/fondo-10-arco.webp'); }
+  .fondo-fijo .capa[data-capa="f4"] { background-image: url('media/fondos/fondo-7-mezquitas-noche.webp'); }
+  .fondo-fijo .capa[data-capa="f1"] { background-image: url('media/fondos/fondo-8-silueta-rosa.webp'); }
+  .fondo-fijo .capa[data-capa="f5"] { background-image: url('media/fondos/fondo-9-alfombra-nubes.webp'); }
+
+  /* Legibilidad: velo oscuro sobre los fondos y sombra más fuerte en los textos */
+  .fondo-fijo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(29, 11, 51, .45), rgba(29, 11, 51, .6));
+  }
+  .seccion .titulo, .seccion .texto, .seccion .anti, .seccion .fecha-linea,
+  .seccion .firma, .seccion .tema, .seccion .panel p, .seccion .panel h3 {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 0 10px rgba(29, 11, 51, 1);
+  }
+  .seccion .panel { background: rgba(29, 11, 51, .72); }
+
+  /* Paneles de detalles con un margen pequeño entre ellos */
+  .detalles, .detalles > * { margin-top: 0; }
+  .momentos-sec { padding-bottom: 0; }
+  .detalles { padding-top: 0; }
+  .detalles { gap: 0; }
+  .detalles .panel, .momentos-sec .panel { margin: 0 0 12px; border-radius: 18px; }
+  .detalles .panel:last-of-type { margin-bottom: 0; }
+
+  /* Colores prohibidos: resaltado */
+  .prohibido {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border: 2px solid var(--fucsia);
+    border-radius: 12px;
+    background: rgba(214, 46, 126, .28);
+    box-shadow: 0 0 14px rgba(214, 46, 126, .45);
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .prohibido span {
+    font-family: var(--f-titulo);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--dorado);
+  }
+  .prohibido strong {
+    font-family: var(--f-titulo);
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: var(--crema);
+    text-decoration: line-through;
+    text-decoration-color: var(--fucsia);
+    text-decoration-thickness: 2px;
+  }
+
+  /* ---------- Animaciones e interacción ---------- */
+  .js .revelar { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform .9s ease; }
+  .js .revelar.visto { opacity: 1; transform: none; }
+  .js .panel.revelar { transition-delay: .05s; }
+  .js .panel.revelar.visto:hover { transform: translateY(-2px); }
+  .js .foto-grande.revelar.visto:hover { transform: scale(1.02); }
+
+  /* Entrada de la portada */
+  .portada-completa .nombre, .portada-completa .tema, .portada-completa .fecha-linea, .portada-completa .anti {
+    animation: entrar 1.4s ease both;
+  }
+  .portada-completa .tema { animation-delay: .25s; }
+  .portada-completa .fecha-linea { animation-delay: .5s; }
+  .portada-completa .anti { animation-delay: .1s; }
+  @keyframes entrar { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+  /* La foto de portada se mueve despacio (efecto cámara) */
+  .portada-completa { animation: respirar 22s ease-in-out infinite alternate; }
+  @keyframes respirar { from { background-size: 100% auto; } to { background-size: 108% auto; } }
+
+  /* Destellos dorados que titilan */
+  .fondo-fijo .brillo {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff7d1 0%, rgba(242, 200, 121, 0) 70%);
+    box-shadow: 0 0 8px #f2c879;
+    animation: titila 3.6s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes titila {
+    0%, 100% { opacity: .15; transform: scale(.6); }
+    50% { opacity: 1; transform: scale(1.25); }
+  }
+
+  /* Cuenta regresiva: latido en cada segundo */
+  .cuenta b.latido { animation: latido .5s ease; }
+  @keyframes latido {
+    0% { transform: scale(1.25); color: var(--fucsia); }
+    100% { transform: scale(1); }
+  }
+
+  /* Botones y fotos responden al pasar el dedo o el mouse */
+  .btn { transition: transform .25s ease, box-shadow .25s ease; }
+  .btn:hover, .btn:active { transform: translateY(-2px) scale(1.03); box-shadow: 0 10px 26px rgba(214, 46, 126, .5); }
+  .foto-grande { transition: transform .4s ease, box-shadow .4s ease; }
+  .foto-grande:hover { transform: scale(1.02); box-shadow: 0 16px 34px rgba(0, 0, 0, .5); }
+  .panel { transition: transform .4s ease, box-shadow .4s ease; }
+  .panel:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(0, 0, 0, .45); }
+
+  /* Botón de música girando mientras suena */
+  .btn-musica { transition: transform .3s ease, box-shadow .3s ease; }
+  .btn-musica:hover { transform: scale(1.08); }
+  .btn-musica.sonando { animation: pulso 2s ease-in-out infinite; }
+  @keyframes pulso {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(214, 46, 126, .55); }
+    50% { box-shadow: 0 0 0 10px rgba(214, 46, 126, 0); }
+  }
+
+  /* Respeta a quien pide menos movimiento */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .revelar { opacity: 1; transform: none; }
+  }
+
+  /* Humo suave que sube, como el de la lámpara */
+  .fondo-fijo .humo {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(214, 190, 255, .55) 0%, rgba(160, 120, 220, .25) 45%, rgba(160, 120, 220, 0) 70%);
+    filter: blur(14px);
+    mix-blend-mode: screen;
+    opacity: 0;
+    animation: subir-humo 16s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes subir-humo {
+    0% { opacity: 0; transform: translate(0, 40px) scale(.8); }
+    25% { opacity: .9; }
+    60% { transform: translate(30px, -160px) scale(1.15); }
+    100% { opacity: 0; transform: translate(-20px, -330px) scale(1.4); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fondo-fijo .humo { display: none; }
+  }
+
+  /* Espacio entre fotos y paneles para que no se toquen */
+  .seccion .foto-grande { margin: 22px auto; }
+  .detalles .panel.rsvp { margin: 22px 0; }
+  .detalles .panel:last-of-type { margin-bottom: 0; }
+
+  /* Partículas que salen al bajar: brillo dorado y humo lila */
+  .fondo-fijo .particula { position: absolute; pointer-events: none; border-radius: 50%; }
+  .fondo-fijo .particula.brillo-b {
+    background: radial-gradient(circle, #fff7d1 0%, rgba(242, 200, 121, 0) 70%);
+    box-shadow: 0 0 8px #f2c879;
+    animation: subir-brillo 2.6s ease-out forwards;
+  }
+  .fondo-fijo .particula.humo-b {
+    background: radial-gradient(ellipse at center, rgba(214, 190, 255, .6) 0%, rgba(160, 120, 220, 0) 70%);
+    filter: blur(8px);
+    mix-blend-mode: screen;
+    animation: subir-humo-b 3.2s ease-out forwards;
+  }
+  @keyframes subir-brillo {
+    0% { opacity: 0; transform: translate(0, 0) scale(.5); }
+    20% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--dx), -220px) scale(1.1); }
+  }
+  @keyframes subir-humo-b {
+    0% { opacity: 0; transform: translate(0, 0) scale(.6); }
+    30% { opacity: .8; }
+    100% { opacity: 0; transform: translate(var(--dx), -260px) scale(1.8); }
+  }
+
+  /* Intro a pantalla completa */
+  .intro {
+    position: fixed; inset: 0; z-index: 200;
+    background: #1d0b33;
+    display: flex; align-items: center; justify-content: center;
+    transition: opacity .9s ease, visibility .9s;
+  }
+  .intro video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .intro-saltar {
+    position: absolute; right: 16px; bottom: 22px;
+    padding: 8px 16px; border-radius: 999px;
+    border: 1px solid var(--celeste); background: rgba(29, 11, 51, .6);
+    color: var(--celeste); font-family: var(--f-titulo); font-size: 12px; letter-spacing: 1px;
+    cursor: pointer;
+  }
+  .intro.oculto { opacity: 0; visibility: hidden; pointer-events: none; }
+
+  .cierre .nombre { font-size: 58px; }
+  .firma { margin-top: 14px; font-size: 13px; color: var(--celeste); text-shadow: 0 0 8px rgba(29, 11, 51, .95); }
+</style>
+</head>
+<body>
+<!-- Intro: video de 5 segundos a pantalla completa -->
+<div class="intro" id="intro">
+  <video src="media/intro.mp4" autoplay muted playsinline preload="auto"></video>
+  <button class="intro-saltar" id="intro-saltar" type="button">Saltar</button>
+</div>
+<div class="fondo-fijo" aria-hidden="true">
+  <div class="capa" data-capa="f2"></div>
+  <div class="capa" data-capa="f4"></div>
+  <div class="capa" data-capa="f1"></div>
+  <div class="capa" data-capa="f5"></div>
+  <i class="brillo" style="left:8%;top:12%;animation-delay:0s;width:5px;height:5px"></i><i class="brillo" style="left:22%;top:30%;animation-delay:1.2s;width:4px;height:4px"></i><i class="brillo" style="left:70%;top:8%;animation-delay:2.4s;width:6px;height:6px"></i><i class="brillo" style="left:88%;top:22%;animation-delay:0.6s;width:4px;height:4px"></i><i class="brillo" style="left:45%;top:18%;animation-delay:1.8s;width:5px;height:5px"></i><i class="brillo" style="left:12%;top:55%;animation-delay:2.9s;width:4px;height:4px"></i><i class="brillo" style="left:80%;top:48%;animation-delay:0.3s;width:6px;height:6px"></i><i class="brillo" style="left:60%;top:70%;animation-delay:1.5s;width:4px;height:4px"></i><i class="brillo" style="left:30%;top:85%;animation-delay:2.2s;width:5px;height:5px"></i><i class="brillo" style="left:92%;top:78%;animation-delay:3.1s;width:4px;height:4px"></i><i class="brillo" style="left:18%;top:92%;animation-delay:0.9s;width:6px;height:6px"></i><i class="brillo" style="left:55%;top:40%;animation-delay:2.6s;width:4px;height:4px"></i>
+  <i class="humo" style="left:-5%;bottom:-10%;width:260px;height:160px;animation-delay:0s;animation-duration:16s"></i><i class="humo" style="left:30%;bottom:-15%;width:300px;height:190px;animation-delay:5s;animation-duration:19s"></i><i class="humo" style="left:60%;bottom:-5%;width:240px;height:150px;animation-delay:9s;animation-duration:14s"></i><i class="humo" style="left:85%;bottom:-12%;width:280px;height:180px;animation-delay:3s;animation-duration:21s"></i><i class="humo" style="left:15%;bottom:20%;width:200px;height:120px;animation-delay:12s;animation-duration:17s"></i>
+</div>
+<main class="invitacion">
+
+  <!-- 1. Portada -->
+  <section class="seccion portada portada-completa" data-capa="f2">
+    <p class="anti">Mis XV años</p>
+    <div class="marco-foto">
+      <img src="fotos/principal.jpg" alt="Liz Marie" onerror="this.parentNode.classList.add('vacio')">
+    </div>
+    <h1 class="nombre">Liz Marie</h1>
+    <p class="tema">Una noche mágica en Agrabah</p>
+    <p class="fecha-linea">Sábado 16 de enero de 2027 · 7:00 p. m.</p>
+  </section>
+
+  <!-- 2. Bienvenida y momentos -->
+  <section class="seccion bienvenida" data-capa="f2">
+    <h2 class="titulo revelar">Bienvenida</h2>
+    <p class="texto revelar">Como la princesa Jazmín, llega el momento de vivir mi propio cuento de hadas rodeada de mi familia y mis amigos.</p>
+    <p class="texto revelar">Te invito a compartir una noche llena de magia bajo la luz de la luna.</p>
+
+    <p class="anti" style="margin-top: 22px;">Faltan</p>
+    <div class="cuenta revelar" id="cuenta" aria-live="polite">
+      <div><b id="c-dias">--</b><span>días</span></div>
+      <div><b id="c-horas">--</b><span>horas</span></div>
+      <div><b id="c-min">--</b><span>min</span></div>
+      <div><b id="c-seg">--</b><span>seg</span></div>
+    </div>
+
+  </section>
+
+  <!-- 3. Detalles, confirmación y cierre -->
+  <!-- 3. Momentos: fotos 1 y 2 -->
+  <section class="seccion momentos-sec" data-capa="f4">
+    <img class="foto-grande revelar" src="fotos/extra-1.jpg" alt="Momento de Liz Marie" onerror="this.outerHTML='<div class=&quot;foto-grande vacia&quot;>Foto 1</div>'">
+    <div class="panel revelar">
+      <h3>Fecha y hora</h3>
+      <p class="grande">Sábado 16 de enero de 2027</p>
+      <p>7:00 p. m.</p>
+    </div>
+      </section>
+
+  <!-- 4. Lugar, anfitriones, vestimenta, foto 3 y confirmación -->
+  <section class="seccion detalles" data-capa="f1">
+    <div class="panel revelar">
+      <h3>Lugar</h3>
+      <p class="grande">Salón Camino de Cruces</p>
+      <p>Sala de Eventos Coopeve, Los Pueblos</p>
+    </div>
+    <div class="panel revelar">
+      <h3>Anfitriones</h3>
+      <p>Algis E. Perez y Jessica Córdoba</p>
+      <div class="sep"></div>
+      <h3>Código de vestimenta</h3>
+      <p class="grande">Semi formal</p>
+      <div class="prohibido">
+        <span>Colores prohibidos</span>
+        <strong>Verde</strong>
+      </div>
+    </div>
+    <img class="foto-grande revelar" src="fotos/extra-3.jpg" alt="Momento de Liz Marie" onerror="this.outerHTML='<div class=&quot;foto-grande vacia&quot;>Foto 3</div>'">
+    <div class="panel rsvp revelar">
+      <h3>Confirmar asistencia</h3>
+      <form id="rsvp-form" class="formulario" novalidate>
+        <label class="campo">Tu nombre
+          <input type="text" name="nombre" maxlength="120" required autocomplete="name">
+        </label>
+        <fieldset class="campo">
+          <legend>¿Asistirás?</legend>
+          <div class="opciones">
+            <label><input type="radio" name="asiste" value="si" required> Sí, ahí estaré</label>
+            <label><input type="radio" name="asiste" value="no"> No podré ir</label>
+          </div>
+        </fieldset>
+        <label class="campo" id="campo-personas">Número de personas
+          <select name="personas">
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+        </label>
+        <label class="campo">Mensaje para los anfitriones (opcional)
+          <textarea name="mensaje" maxlength="500" rows="3"></textarea>
+        </label>
+        <p class="error" id="rsvp-error" role="alert"></p>
+        <button class="btn" type="submit">Enviar</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 5. Fotos 4 y 5 y cierre -->
+  <section class="seccion cierre-sec" data-capa="f5">
+    <img class="foto-grande revelar" src="fotos/extra-4.jpg" alt="Momento de Liz Marie" onerror="this.outerHTML='<div class=&quot;foto-grande vacia&quot;>Foto 4</div>'">
+    <img class="foto-grande revelar" src="fotos/extra-5.jpg" alt="Momento de Liz Marie" onerror="this.outerHTML='<div class=&quot;foto-grande vacia&quot;>Foto 5</div>'">
+    <div class="cierre revelar">
+      <p class="titulo" style="margin-bottom: 0;">¡Te espero!</p>
+      <p class="texto revelar">Gracias por ser parte de esta noche tan especial.</p>
+      <p class="firma">Liz Marie</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- Música: colocar el archivo en media/musica.mp3 -->
+<audio id="musica" src="media/musica.mp3" loop preload="none"></audio>
+<button class="btn-musica" id="btn-musica" type="button" aria-label="Reproducir música">♪</button>
+
+<script>
+  (function () {
+    // Cuenta regresiva a la fecha del evento (hora de Panamá, UTC-5)
+    var fin = new Date('2027-01-16T19:00:00-05:00').getTime();
+    function actualizar() {
+      var resto = Math.max(0, fin - Date.now());
+      var s = Math.floor(resto / 1000);
+      document.getElementById('c-dias').textContent = Math.floor(s / 86400);
+      document.getElementById('c-horas').textContent = String(Math.floor(s % 86400 / 3600)).padStart(2, '0');
+      document.getElementById('c-min').textContent = String(Math.floor(s % 3600 / 60)).padStart(2, '0');
+      var seg = document.getElementById('c-seg');
+      seg.textContent = String(s % 60).padStart(2, '0');
+      seg.classList.remove('latido'); void seg.offsetWidth; seg.classList.add('latido');
+    }
+    actualizar();
+    setInterval(actualizar, 1000);
+
+    // Confirmación: arma el mensaje y lo envía por WhatsApp a los anfitriones
+    var form = document.getElementById('rsvp-form');
+    var campoPersonas = document.getElementById('campo-personas');
+    var error = document.getElementById('rsvp-error');
+    function mostrarPersonas() {
+      campoPersonas.hidden = form.elements.asiste.value === 'no';
+    }
+    form.addEventListener('change', mostrarPersonas);
+    mostrarPersonas();
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      error.textContent = '';
+      var nombre = form.elements.nombre.value.trim();
+      var asiste = form.elements.asiste.value;
+      if (!nombre) { error.textContent = 'Escribe tu nombre.'; return; }
+      if (!asiste) { error.textContent = 'Elige si vas a asistir.'; return; }
+      var texto = 'Hola, confirmo asistencia a los XV de Liz Marie.\nNombre: ' + nombre + '\n';
+      if (asiste === 'si') {
+        texto += 'Asistiré: ' + form.elements.personas.value + ' persona(s).\n';
+      } else {
+        texto += 'No podré asistir.\n';
+      }
+      var mensaje = form.elements.mensaje.value.trim();
+      if (mensaje) texto += 'Mensaje: ' + mensaje;
+      window.open('https://wa.me/50767490812?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+    });
+    var audio = document.getElementById('musica');
+    var boton = document.getElementById('btn-musica');
+    boton.addEventListener('click', function () {
+      if (audio.paused) {
+        audio.play().then(function () { boton.classList.add('sonando'); }).catch(function () {});
+      } else {
+        audio.pause();
+        boton.classList.remove('sonando');
+      }
+    });
+  })();
+</script>
+<script>
+  // Cambia el fondo fijo según la sección que está en el centro de la pantalla
+  (function () {
+    var capas = document.querySelectorAll('.fondo-fijo .capa');
+    var secciones = document.querySelectorAll('section[data-capa]');
+    var actual = null;
+    function activar(id) {
+      if (id === actual) return;
+      actual = id;
+      capas.forEach(function (c) { c.classList.toggle('activa', c.getAttribute('data-capa') === id); });
+    }
+    function revisar() {
+      document.querySelectorAll('.revelar:not(.visto)').forEach(function (el) {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.92) el.classList.add('visto');
+      });
+      var centro = window.innerHeight / 2;
+      var id = null;
+      secciones.forEach(function (sec) {
+        var r = sec.getBoundingClientRect();
+        if (r.top <= centro && r.bottom >= centro) id = sec.getAttribute('data-capa');
+      });
+      if (id) activar(id);
+    }
+    window.addEventListener('scroll', revisar, { passive: true });
+    window.addEventListener('resize', revisar);
+    setInterval(revisar, 300);
+    revisar();
+  })();
+</script>
+<script>
+  // Al bajar, salen destellos y humo desde la parte de abajo de la pantalla
+  (function () {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var capa = document.querySelector('.fondo-fijo');
+    var ultimo = 0;
+    function crear(tipo) {
+      var e = document.createElement('i');
+      var ancho = window.innerWidth;
+      e.className = 'particula ' + tipo;
+      var tam = tipo === 'brillo-b' ? 4 + Math.random() * 6 : 60 + Math.random() * 70;
+      e.style.width = tam + 'px';
+      e.style.height = tam + 'px';
+      e.style.left = (Math.random() * ancho - tam / 2) + 'px';
+      e.style.top = (window.innerHeight - 40 - Math.random() * 80) + 'px';
+      e.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+      capa.appendChild(e);
+      setTimeout(function () { e.remove(); }, 3400);
+    }
+    window.addEventListener('scroll', function () {
+      var ahora = Date.now();
+      if (ahora - ultimo < 140) return;
+      ultimo = ahora;
+      crear('brillo-b');
+      crear('brillo-b');
+      crear('humo-b');
+    }, { passive: true });
+  })();
+</script>
+<script>
+  // Termina la intro al acabar el video, a los 5 segundos o al tocar "Saltar"
+  (function () {
+    var intro = document.getElementById('intro');
+    var video = intro.querySelector('video');
+    var cerrado = false;
+    function cerrar() {
+      if (cerrado) return;
+      cerrado = true;
+      intro.classList.add('oculto');
+      video.pause();
+    }
+    video.addEventListener('ended', cerrar);
+    setTimeout(cerrar, 5300);
+    document.getElementById('intro-saltar').addEventListener('click', cerrar);
+  })();
+</script>
+</body>
+</html>
