@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <script>document.documentElement.classList.add("js");</script>
+<script src="config.js?v=1"></script>
 <!-- Vista previa para WhatsApp, Facebook y otras apps (van al inicio del head) -->
 <title>Liz Marie · Mis XV</title>
 <meta name="description" content="Sábado 16.01.2027 · 7:00 p. m. · Salón Camino de Cruces">
@@ -499,6 +500,12 @@
   }
   .intro.oculto { opacity: 0; visibility: hidden; pointer-events: none; }
 
+  /* Pase personal (?n=Nombre&p=N) */
+  .pase { text-align: center; margin: 0 0 18px; border: 1px solid var(--dorado); }
+  .pase[hidden] { display: none; }
+  .pase-etiqueta { font-size: 12px; letter-spacing: 3px; color: var(--dorado); margin-bottom: 4px; }
+  .pase h3 { font-family: var(--f-script); font-size: 40px; font-weight: 400; color: var(--crema); line-height: 1.1; }
+  .pase-lugares { font-family: var(--f-titulo); font-size: 22px; color: var(--fucsia); margin-top: 6px; }
   .cierre .nombre { font-size: 58px; }
   .firma { margin-top: 14px; font-size: 13px; color: var(--celeste); text-shadow: 0 0 8px rgba(29, 11, 51, .95); }
 </style>
@@ -532,6 +539,12 @@
 
   <!-- 2. Bienvenida y momentos -->
   <section class="seccion bienvenida" data-capa="f2">
+    <div class="panel pase" id="pase" hidden>
+      <p class="pase-etiqueta">INVITACIÓN PERSONAL</p>
+      <h3 id="paseNombre"></h3>
+      <p class="texto" id="paseTexto"></p>
+      <p class="pase-lugares" id="paseLugares"></p>
+    </div>
     <h2 class="titulo revelar">Bienvenida</h2>
     <p class="texto revelar">Como la princesa Jazmín, llega el momento de vivir mi propio cuento de hadas rodeada de mi familia y mis amigos.</p>
     <p class="texto revelar">Te invito a compartir una noche llena de magia bajo la luz de la luna.</p>
@@ -576,6 +589,17 @@
       </div>
     </div>
     <img class="foto-grande revelar" src="fotos/extra-3.jpg" alt="Momento de Liz Marie" onerror="this.outerHTML='<div class=&quot;foto-grande vacia&quot;>Foto 3</div>'">
+    <div class="panel rsvp revelar">
+      <h3>Mi playlist</h3>
+      <p class="texto" style="font-size:16px;margin:6px 0 0">¿Qué canción no puede faltar en mi noche?</p>
+      <form id="formCancion" class="formulario" novalidate>
+        <label class="campo">Canción y artista
+          <input type="text" name="cancion" maxlength="150" placeholder="Ej.: canción – artista">
+        </label>
+        <p class="error" id="cancion-error" role="alert"></p>
+        <button class="btn" type="submit">Sugerir canción</button>
+      </form>
+    </div>
     <div class="panel rsvp revelar">
       <h3>Confirmar asistencia</h3>
       <form id="rsvp-form" class="formulario" novalidate>
@@ -646,23 +670,6 @@
     }
     form.addEventListener('change', mostrarPersonas);
     mostrarPersonas();
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      error.textContent = '';
-      var nombre = form.elements.nombre.value.trim();
-      var asiste = form.elements.asiste.value;
-      if (!nombre) { error.textContent = 'Escribe tu nombre.'; return; }
-      if (!asiste) { error.textContent = 'Elige si vas a asistir.'; return; }
-      var texto = 'Hola, confirmo asistencia a los XV de Liz Marie.\nNombre: ' + nombre + '\n';
-      if (asiste === 'si') {
-        texto += 'Asistiré: ' + form.elements.personas.value + ' persona(s).\n';
-      } else {
-        texto += 'No podré asistir.\n';
-      }
-      var mensaje = form.elements.mensaje.value.trim();
-      if (mensaje) texto += 'Mensaje: ' + mensaje;
-      window.open('https://wa.me/50767490812?text=' + encodeURIComponent(texto), '_blank', 'noopener');
-    });
     var audio = document.getElementById('musica');
     var boton = document.getElementById('btn-musica');
     boton.addEventListener('click', function () {
@@ -749,6 +756,89 @@
     setTimeout(cerrar, 5300);
     document.getElementById('intro-saltar').addEventListener('click', cerrar);
   })();
+</script>
+<script>
+(function () {
+  var C = window.INVITACION || {};
+  var SCRIPT = String(C.scriptUrl || '').trim();
+  var ps = new URLSearchParams(location.search);
+  var invitado = (ps.get('n') || '').trim();
+  var puestos = parseInt(ps.get('p'), 10) > 0 ? parseInt(ps.get('p'), 10) : 0;
+  var form = document.getElementById('rsvp-form');
+  var error = document.getElementById('rsvp-error');
+
+  // Pase personal: solo aparece si el enlace trae ?n= o ?p=
+  if (invitado || puestos) {
+    document.getElementById('pase').hidden = false;
+    document.getElementById('paseNombre').textContent = invitado || 'Nuestro invitado';
+    document.getElementById('paseTexto').textContent = puestos
+      ? (puestos === 1 ? 'Hemos reservado un lugar para ti' : 'Hemos reservado ' + puestos + ' lugares en tu honor')
+      : 'Te esperamos en esta noche mágica';
+    document.getElementById('paseLugares').textContent = puestos ? puestos + (puestos === 1 ? ' puesto' : ' puestos') : '';
+    if (invitado) form.elements.nombre.value = invitado;
+  }
+  if (puestos) {
+    var sel = form.elements.personas;
+    sel.innerHTML = '';
+    for (var i = 1; i <= puestos; i++) sel.add(new Option(i + (i === 1 ? ' persona' : ' personas'), i));
+  }
+
+  function enviarHoja(datos) {
+    return fetch(SCRIPT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(datos) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j.ok) throw new Error(j.error || 'error'); return j; });
+  }
+
+  // Confirmación: a la hoja de Google si hay enlace; si no, por WhatsApp
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    error.textContent = '';
+    var nombre = form.elements.nombre.value.trim();
+    var asiste = form.elements.asiste.value;
+    if (!nombre) { error.textContent = 'Escribe tu nombre.'; return; }
+    if (!asiste) { error.textContent = 'Elige si vas a asistir.'; return; }
+    var personas = asiste === 'si' ? parseInt(form.elements.personas.value, 10) : 0;
+    var mensaje = form.elements.mensaje.value.trim();
+    if (SCRIPT) {
+      var boton = form.querySelector('button[type=submit]');
+      boton.disabled = true; error.textContent = 'Enviando…';
+      enviarHoja({ action: 'rsvp', nombre: nombre, asiste: asiste, personas: personas, puestos: puestos || '', invitado: invitado, mensaje: mensaje })
+        .then(function () {
+          error.textContent = asiste === 'si'
+            ? '¡Gracias, ' + nombre + '! Tu asistencia quedó confirmada 👑✨'
+            : 'Gracias por avisarnos, ' + nombre + '. ¡Te extrañaremos! 🌸';
+        })
+        .catch(function () { error.textContent = 'No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.'; })
+        .then(function () { boton.disabled = false; });
+      return;
+    }
+    var texto = 'Hola, confirmo asistencia a los XV de Liz Marie.\nNombre: ' + nombre + '\n';
+    texto += asiste === 'si' ? 'Asistiré: ' + personas + ' persona(s).\n' : 'No podré asistir.\n';
+    if (mensaje) texto += 'Mensaje: ' + mensaje;
+    window.open('https://wa.me/50767490812?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+  });
+
+  // Playlist: sugerir canción a la hoja o por WhatsApp
+  var formC = document.getElementById('formCancion');
+  var errC = document.getElementById('cancion-error');
+  formC.addEventListener('submit', function (e) {
+    e.preventDefault();
+    errC.textContent = '';
+    var cancion = formC.elements.cancion.value.trim();
+    if (!cancion) { errC.textContent = 'Escribe la canción que quieres escuchar 🎶'; return; }
+    var nombre = (invitado || form.elements.nombre.value || '').trim();
+    if (SCRIPT) {
+      var b = formC.querySelector('button[type=submit]');
+      b.disabled = true; errC.textContent = 'Enviando…';
+      enviarHoja({ action: 'cancion', cancion: cancion, nombre: nombre })
+        .then(function () { errC.textContent = '¡Gracias! «' + cancion + '» ya está en la playlist 🎶'; formC.elements.cancion.value = ''; })
+        .catch(function () { errC.textContent = 'No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.'; })
+        .then(function () { b.disabled = false; });
+      return;
+    }
+    window.open('https://wa.me/50767490812?text=' + encodeURIComponent('🎶 Sugerencia para la playlist de los XV de Liz Marie: ' + cancion), '_blank', 'noopener');
+  });
+})();
 </script>
 </body>
 </html>
